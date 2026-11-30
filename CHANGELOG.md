@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-11-30
+
+### Added
+
+- `cite_claim_support`: compare a sentence with a supplied source passage and
+  report `supported` / `partial` / `unsupported` / `contradicted` / `unchecked`
+  with overlap, missing terms, missing numbers and negation conflict. A
+  citation id is optional and only enriches metadata; the passage is the
+  evidence. Deterministic, offline, and never edits a file.
+
 ## [0.2.3] - 2026-11-22
 
 ### Changed

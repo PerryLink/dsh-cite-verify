@@ -27,6 +27,7 @@
 - Stores the provider's exact response as an immutable snapshot and registers a **REP v1 evidence item** with those checks.
 - `cite_fix` returns a corrected BibTeX entry **as text** — it never edits files.
 - `cite_export` formats the resolved record as **GB/T 7714 (numeric), APA 7, IEEE, Vancouver, BibTeX, RIS or CSL-JSON** — missing fields are reported, never guessed.
+- `cite_claim_support` checks whether a **source passage supports a sentence** — overlap, missing numbers, negation conflict and a verdict; the passage is the evidence, not the citation metadata.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-cite-verify-flow-v5-dark.svg">
@@ -77,6 +78,19 @@ Returns `{ ok, status, notFound, lookupError, resolved, checks[], evidenceId, re
 `notFound` is true **only** when no provider returned a record, at least one definitively returned 404, and no lookup failed. `lookupError` is true when a network failure, timeout, 5xx or unparsable response prevented a check — that answer is `unchecked` and must not be read as “no record found”. If one identifier fails while another resolves, the record is still returned with `lookupError: true`.
 
 `status` is derived from the checks: any `fail` → `fail`, any `warn` → `warn`, any `pass` → `ok`, nothing checked → `unchecked`.
+
+### `cite_claim_support`
+
+`{ claim, quote?, doi?, pmid?, arxiv?, bibtex?, minOverlap? }`. Compares the
+claim with a source passage and returns `{ ok, verdict, overlap, claimTerms,
+missingTerms, missingNumbers, negationConflict, evidence, citation?, warnings }`.
+
+Verdicts: `supported` (overlap ≥ 0.8 and no missing numbers), `partial`
+(overlap ≥ 0.5), `unsupported`, `contradicted` (negation mismatch), or
+`unchecked` when no passage is supplied. A citation id is optional; when
+present it returns resolved metadata, but **the passage is the evidence**.
+No model call, no file edit. This is the companion to `cite_verify`: that tool
+checks the citation, this one checks the sentence it is attached to.
 
 ### `cite_batch`
 
