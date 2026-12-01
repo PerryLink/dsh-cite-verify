@@ -11,7 +11,7 @@
 
 *DOI / PMID / arXiv / BibTeX → प्रदाता का अपना उत्तर, फ़ील्ड-दर-फ़ील्ड जाँच, एक कंटेंट-एड्रेस्ड स्नैपशॉट और एक REP एविडेंस रिकॉर्ड। `not_found` को skipped के रूप में रिपोर्ट किया जाता है, कभी फ़ैब्रिकेशन के रूप में नहीं।*
 
-[English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[English](README.md) · [简体中文](README.zh.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()

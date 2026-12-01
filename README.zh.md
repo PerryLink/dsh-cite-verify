@@ -11,7 +11,7 @@
 
 *DOI / PMID / arXiv / BibTeX → 数据源自己的回答、逐字段核对、内容寻址的快照，以及一条 REP 证据记录。`not_found` 只作为 skipped 报告，绝不当作造假。*
 
-[English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[English](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
