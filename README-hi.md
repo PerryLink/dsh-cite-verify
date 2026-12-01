@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-cite-verify-hero-en-dark.webp">
-  <img src="docs/assets/dsh-cite-verify-hero-en-light.webp" width="100%" alt="dsh-cite-verify: Crossref के सामने हल की गई एक साइटेशन — doi-exists pass, रिकॉर्ड के 2020 के मुकाबले 2021 वर्ष warn, एक रिट्रैक्शन सूचना warn — दाईं ओर अपरिवर्तनीय स्नैपशॉट और REP एविडेंस id, नीचे व्युत्पन्न status">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-hero-en-light.webp" width="100%" alt="dsh-cite-verify: Crossref के सामने हल की गई एक साइटेशन — doi-exists pass, रिकॉर्ड के 2020 के मुकाबले 2021 वर्ष warn, एक रिट्रैक्शन सूचना warn — दाईं ओर अपरिवर्तनीय स्नैपशॉट और REP एविडेंस id, नीचे व्युत्पन्न status">
 </picture>
 
 # dsh-cite-verify
@@ -29,8 +29,8 @@
 - `cite_export` हल किए गए रिकॉर्ड को **GB/T 7714 (संख्यात्मक), APA 7, IEEE, Vancouver, BibTeX, RIS या CSL-JSON** के रूप में फ़ॉर्मैट करता है — अनुपस्थित फ़ील्ड रिपोर्ट किए जाते हैं, कभी अनुमान नहीं लगाया जाता।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-cite-verify-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-cite-verify-flow-v5-light.svg" width="100%" alt="dsh-cite-verify संरचना: DOI/PMID/arXiv/BibTeX चार अनुमति-सूचीबद्ध प्रदाताओं से हल होता है, शीर्षक, लेखक, वर्ष, पत्रिका/सम्मेलन, पृष्ठ और संस्करण की फ़ील्ड-दर-फ़ील्ड तुलना करता है, एक अपरिवर्तनीय स्नैपशॉट और एक REP एविडेंस आइटम संग्रहीत करता है, और जाँचों से status व्युत्पन्न करता है; not_found को skipped के रूप में दर्ज किया जाता है और अंतिम निर्णय समीक्षक के पास रहता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-flow-v5-light.svg" width="100%" alt="dsh-cite-verify संरचना: DOI/PMID/arXiv/BibTeX चार अनुमति-सूचीबद्ध प्रदाताओं से हल होता है, शीर्षक, लेखक, वर्ष, पत्रिका/सम्मेलन, पृष्ठ और संस्करण की फ़ील्ड-दर-फ़ील्ड तुलना करता है, एक अपरिवर्तनीय स्नैपशॉट और एक REP एविडेंस आइटम संग्रहीत करता है, और जाँचों से status व्युत्पन्न करता है; not_found को skipped के रूप में दर्ज किया जाता है और अंतिम निर्णय समीक्षक के पास रहता है">
 </picture>
 
 *संरचना: हल करना → तुलना करना → दर्ज करना; `checks[]` और `status` दो आउटपुट हैं, और नेटवर्क विफलता `unchecked` होती है, साइटेशन की विफलता नहीं। डायग्राम के अंदर टोकन लेबल असली टूल और जाँचों के नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम आता है।*
@@ -169,7 +169,7 @@ dsh plugin --profile <name> remove dsh-cite-verify
 
 ## मूल्यांकन
 
-![dsh-cite-verify बेंचमार्क: 100 फ़्रोज़न साइटेशन केसों पर एक असली रन — अस्तित्व precision और recall 1.00, फ़ील्ड F1 0.9774, और तीन पत्रिका-संक्षेपण फ़ॉल्स पॉज़िटिव रिपोर्ट किए गए](docs/assets/dsh-cite-verify-demo.gif)
+![dsh-cite-verify बेंचमार्क: 100 फ़्रोज़न साइटेशन केसों पर एक असली रन — अस्तित्व precision और recall 1.00, फ़ील्ड F1 0.9774, और तीन पत्रिका-संक्षेपण फ़ॉल्स पॉज़िटिव रिपोर्ट किए गए](https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-demo.gif)
 
 *एनिमेटेड: फ़्रोज़न फ़िक्स्चर पर बेंचमार्क एडाप्टर का असली stdout (कोई नेटवर्क नहीं; 2026-11-21 को फिर से चलाया गया)। तीनों फ़ॉल्स पॉज़िटिव पत्रिका-नाम के संक्षेपण हैं और उन्हें रिपोर्ट किया जाता है, छिपाया नहीं जाता।*
 

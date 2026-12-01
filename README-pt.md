@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-cite-verify-hero-en-dark.webp">
-  <img src="docs/assets/dsh-cite-verify-hero-en-light.webp" width="100%" alt="dsh-cite-verify: uma citação resolvida contra o Crossref — doi-exists pass, ano 2021 contra 2020 do registro warn, aviso de retratação warn — com o snapshot imutável e o id de evidência REP à direita, e o status derivado abaixo">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-hero-en-light.webp" width="100%" alt="dsh-cite-verify: uma citação resolvida contra o Crossref — doi-exists pass, ano 2021 contra 2020 do registro warn, aviso de retratação warn — com o snapshot imutável e o id de evidência REP à direita, e o status derivado abaixo">
 </picture>
 
 # dsh-cite-verify
@@ -29,8 +29,8 @@
 - `cite_export` formata o registro resolvido como **GB/T 7714 (numérico), APA 7, IEEE, Vancouver, BibTeX, RIS ou CSL-JSON** — campos ausentes são reportados, nunca adivinhados.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-cite-verify-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-cite-verify-flow-v5-light.svg" width="100%" alt="dsh-cite-verify estrutura: DOI/PMID/arXiv/BibTeX é resolvido por quatro provedores da lista de permissões, compara título, autores, ano, periódico/evento, páginas e versão campo a campo, armazena um snapshot imutável e um item de evidência REP, e deriva o status das verificações; not_found é registrado como skipped e o veredicto fica com o revisor">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-flow-v5-light.svg" width="100%" alt="dsh-cite-verify estrutura: DOI/PMID/arXiv/BibTeX é resolvido por quatro provedores da lista de permissões, compara título, autores, ano, periódico/evento, páginas e versão campo a campo, armazena um snapshot imutável e um item de evidência REP, e deriva o status das verificações; not_found é registrado como skipped e o veredicto fica com o revisor">
 </picture>
 
 *Estrutura: resolver → comparar → registrar; `checks[]` e `status` são as duas saídas, e uma falha de rede é `unchecked` em vez de uma falha da citação. Os rótulos de token dentro do diagrama são os nomes reais das ferramentas e das verificações, então a mesma imagem serve aos cinco idiomas.*
@@ -169,7 +169,7 @@ Valores inválidos falham de forma explícita na montagem.
 
 ## Avaliação
 
-![dsh-cite-verify benchmark: uma execução real sobre 100 casos de citação congelados — precision e recall de existência 1.00, F1 de campos 0.9774 e três falsos positivos de abreviações de periódico reportados](docs/assets/dsh-cite-verify-demo.gif)
+![dsh-cite-verify benchmark: uma execução real sobre 100 casos de citação congelados — precision e recall de existência 1.00, F1 de campos 0.9774 e três falsos positivos de abreviações de periódico reportados](https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-demo.gif)
 
 *Animado: a saída real de stdout do adaptador de benchmark sobre os fixtures congelados (sem rede; reexecutado em 2026-11-21). Os três falsos positivos são abreviações de periódicos e são reportados, não escondidos.*
 

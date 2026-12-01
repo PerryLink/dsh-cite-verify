@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-cite-verify-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-cite-verify-hero-zh-light.webp" width="100%" alt="dsh-cite-verify 配图：一条引用在 Crossref 解析后逐字段核对——doi-exists 通过、引用年份 2021 与记录 2020 不符记 warn、记录带撤稿通知记 warn；右侧是不可变快照与 REP 证据编号，底部是由检查推导出的 status">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-hero-zh-light.webp" width="100%" alt="dsh-cite-verify 配图：一条引用在 Crossref 解析后逐字段核对——doi-exists 通过、引用年份 2021 与记录 2020 不符记 warn、记录带撤稿通知记 warn；右侧是不可变快照与 REP 证据编号，底部是由检查推导出的 status">
 </picture>
 
 # dsh-cite-verify
@@ -29,8 +29,8 @@
 - `cite_export` 把解析出的记录格式化为 **GB/T 7714（顺序编码制）、APA 7、IEEE、Vancouver、BibTeX、RIS 或 CSL-JSON** —— 缺字段只报告，不臆造。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-cite-verify-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-cite-verify-flow-v5-light.svg" width="100%" alt="dsh-cite-verify 结构图：DOI/PMID/arXiv/BibTeX 经四家允许清单提供方解析，逐字段比对标题、作者、年份、期刊、页码与版本，落一份不可变快照和一条 REP 证据，再由检查推导出 status；not_found 记为 skipped，结论留给审阅人">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-flow-v5-light.svg" width="100%" alt="dsh-cite-verify 结构图：DOI/PMID/arXiv/BibTeX 经四家允许清单提供方解析，逐字段比对标题、作者、年份、期刊、页码与版本，落一份不可变快照和一条 REP 证据，再由检查推导出 status；not_found 记为 skipped，结论留给审阅人">
 </picture>
 
 *结构：解析 → 比对 → 记录；`checks[]` 与 `status` 是两条输出，网络失败记为 `unchecked` 而不是引用失败。图内只有工具名与检查名，五语共用同一张结构图。*
@@ -169,7 +169,7 @@ dsh plugin --profile <name> remove dsh-cite-verify
 
 ## 评测
 
-![dsh-cite-verify 基准评测：100 条冻结引用用例的真实运行 —— 存在性 precision / recall 均 1.00，字段 F1 0.9774，3 条期刊缩写误报如实列出](docs/assets/dsh-cite-verify-demo.gif)
+![dsh-cite-verify 基准评测：100 条冻结引用用例的真实运行 —— 存在性 precision / recall 均 1.00，字段 F1 0.9774，3 条期刊缩写误报如实列出](https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-demo.gif)
 
 *动图是基准适配器的真实 stdout（冻结 fixture、不联网；2026-11-21 复跑）。3 条误报都是期刊缩写，如实报告而不是隐藏。*
 
