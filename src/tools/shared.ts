@@ -47,5 +47,6 @@ export const RESOLVED_SCHEMA = {
     pages: { type: 'string' },
     publisher: { type: 'string' },
     type: { type: 'string' },
+    abstract: { type: 'string' },
   },
 } as const

@@ -88,7 +88,9 @@ missingTerms, missingNumbers, negationConflict, evidence, citation?, warnings }`
 Verdicts: `supported` (overlap ≥ 0.8 and no missing numbers), `partial`
 (overlap ≥ 0.5), `unsupported`, `contradicted` (negation mismatch), or
 `unchecked` when no passage is supplied. A citation id is optional; when
-present it returns resolved metadata, but **the passage is the evidence**.
+present it returns resolved metadata, and if no `quote` is given it falls back
+to the provider abstract (Crossref JATS / arXiv summary) with a warning. **The
+passage is still the evidence**, not the metadata alone.
 No model call, no file edit. This is the companion to `cite_verify`: that tool
 checks the citation, this one checks the sentence it is attached to.
 

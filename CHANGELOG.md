@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-04
+
+### Added
+
+- `cite_claim_support` can fall back to a provider abstract when the caller
+  supplies a citation id but no `quote`. Crossref JATS abstracts and arXiv
+  summaries are normalized to plain text; the result carries a warning that
+  the abstract, not the caller's passage, was used. PubMed esummary does not
+  return an abstract, so a PMID still needs an explicit `quote`.
+
 ## [0.2.4] - 2026-11-30
 
 ### Added

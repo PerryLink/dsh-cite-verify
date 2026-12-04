@@ -28,6 +28,8 @@ export interface CitationRecord {
   readonly pages?: string
   readonly publisher?: string
   readonly type?: string
+  /** Provider-supplied abstract, when the endpoint returns one. */
+  readonly abstract?: string
   /** Update notices attached to this record (retraction, correction, …). */
   readonly updates?: readonly { readonly type: string; readonly doi?: string; readonly title?: string }[]
 }
@@ -98,6 +100,13 @@ export function parseCrossref(body: string, doi: string): CitationRecord {
     ...(typeof message['page'] === 'string' ? { pages: message['page'] } : {}),
     ...(typeof message['publisher'] === 'string' ? { publisher: message['publisher'] } : {}),
     ...(typeof message['type'] === 'string' ? { type: message['type'] } : {}),
+    ...(typeof message['abstract'] === 'string'
+      ? {
+          abstract: decodeXmlEntities(message['abstract'].replace(/<[^>]+>/gu, ' '))
+            .replace(/\s+/gu, ' ')
+            .trim(),
+        }
+      : {}),
     ...(updateTo.length === 0
       ? {}
       : {
@@ -165,6 +174,7 @@ export function parseArxiv(body: string, arxivId: string): CitationRecord {
   const yearMatch = published === undefined ? null : /\d{4}/u.exec(published)
   const doi = first(xml, /<arxiv:doi[^>]*>([^<]+)<\/arxiv:doi>/u)
   const journalRef = first(xml, /<arxiv:journal_ref[^>]*>([^<]+)<\/arxiv:journal_ref>/u)
+  const summary = first(xml, /<summary>([\s\S]*?)<\/summary>/u)
   return {
     provider: 'arxiv',
     identifiers: { arxiv: arxivId, ...(doi === undefined ? {} : { doi: decodeXmlEntities(doi) }) },
@@ -174,6 +184,9 @@ export function parseArxiv(body: string, arxivId: string): CitationRecord {
     authors: authorNames,
     ...(yearMatch === null ? {} : { year: Number(yearMatch[0]) }),
     ...(journalRef === undefined ? {} : { venue: decodeXmlEntities(journalRef) }),
+    ...(summary === undefined
+      ? {}
+      : { abstract: decodeXmlEntities(summary).replace(/\s+/gu, ' ').trim() }),
     type: 'preprint',
   }
 }

@@ -102,6 +102,7 @@ export interface ResolvedSummary {
   readonly pages?: string
   readonly publisher?: string
   readonly type?: string
+  readonly abstract?: string
 }
 
 /** The result of verifying one citation. */
@@ -289,6 +290,7 @@ function summaryOf(record: CitationRecord): ResolvedSummary {
     ...(record.pages === undefined ? {} : { pages: record.pages }),
     ...(record.publisher === undefined ? {} : { publisher: record.publisher }),
     ...(record.type === undefined ? {} : { type: record.type }),
+    ...(record.abstract === undefined ? {} : { abstract: record.abstract }),
   }
 }
 

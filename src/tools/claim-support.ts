@@ -165,7 +165,6 @@ export function makeClaimSupportTool(runtime: CiteVerifyRuntime) {
     },
     async execute(args) {
       try {
-        const evaluation = evaluateClaimSupport(args.claim, args.quote, args.minOverlap ?? 0.8)
         let citation
         const hasCitation = [args.doi, args.pmid, args.arxiv, args.bibtex].some((value) => typeof value === 'string' && value.trim())
         if (hasCitation) {
@@ -178,6 +177,11 @@ export function makeClaimSupportTool(runtime: CiteVerifyRuntime) {
           citation = verified.resolved === undefined
             ? undefined
             : { ...verified.resolved, authors: [...verified.resolved.authors] }
+        }
+        const source = args.quote ?? citation?.abstract
+        const evaluation = evaluateClaimSupport(args.claim, source, args.minOverlap ?? 0.8)
+        if (args.quote === undefined && citation?.abstract !== undefined) {
+          evaluation.warnings.push('no quote was supplied; used the provider abstract as the passage')
         }
         return {
           ok: true,
