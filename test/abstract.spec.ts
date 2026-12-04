@@ -50,7 +50,7 @@ describe('provider abstracts', () => {
     const result = await tool.execute(
       { claim: 'The drug reduced mortality by 32 percent.', doi: '10.1000/example' },
       {} as never,
-    )
+    ) as { verdict: string; warnings: string[] }
     expect(result.verdict).toBe('supported')
     expect(result.warnings).toContain('no quote was supplied; used the provider abstract as the passage')
   })
