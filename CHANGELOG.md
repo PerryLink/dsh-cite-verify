@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.9] - 2026-12-13
+
+### Changed
+
+- README 文件名从点号式（`README.<lang>.md`）改为连字符式（`README-<lang>.md`），使 npm 包页按字母序选中 `README.md` 而不是某个译文；同步更新五语切换链接、`package.json#files` 与 `verify-package` 清单。无代码/API 变化。
+
 ## [0.2.8] - 2026-12-12
 
 - Compatibility: verify against DeepSeek Harness 0.3.0-rc.1 and refresh the five-language README verification stamps; declared ranges are aligned to 0.3.0-rc.1 (engines.dsh/peers only gain >=0.3.0-0 <0.4.0-0 where the previous range did not already admit it).
