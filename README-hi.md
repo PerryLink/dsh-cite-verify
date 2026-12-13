@@ -169,7 +169,7 @@ dsh plugin --profile <name> remove dsh-cite-verify
 
 ## मूल्यांकन
 
-![dsh-cite-verify बेंचमार्क: 100 फ़्रोज़न साइटेशन केसों पर एक असली रन — अस्तित्व precision और recall 1.00, फ़ील्ड F1 0.9774, और तीन पत्रिका-संक्षेपण फ़ॉल्स पॉज़िटिव रिपोर्ट किए गए](https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-demo.gif)
+![dsh-cite-verify बेंचमार्क: 100 फ़्रोज़न साइटेशन केसों पर एक इलस्ट्रेटिव मॉकअप — अस्तित्व precision और recall 1.00, फ़ील्ड F1 0.9774, और तीन पत्रिका-संक्षेपण फ़ॉल्स पॉज़िटिव रिपोर्ट किए गए](https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-demo.gif)
 
 *एनिमेटेड: फ़्रोज़न फ़िक्स्चर पर बेंचमार्क एडाप्टर का असली stdout (कोई नेटवर्क नहीं; 2026-11-21 को फिर से चलाया गया)। तीनों फ़ॉल्स पॉज़िटिव पत्रिका-नाम के संक्षेपण हैं और उन्हें रिपोर्ट किया जाता है, छिपाया नहीं जाता।*
 

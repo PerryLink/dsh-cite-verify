@@ -187,6 +187,8 @@ Invalid values fail loud at mount.
 
 ![dsh-cite-verify benchmark: a real run over 100 frozen citation cases — existence precision and recall 1.00, field F1 0.9774, and three venue-abbreviation false positives reported](https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-demo.gif)
 
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
+
 *Animated: the benchmark adapter's real stdout over the frozen fixtures (no network; re-run 2026-11-21). The three false positives are venue abbreviations and are reported, not hidden.*
 
 ### Benchmark — `dsh-research-bench` citations v0.1.0 (100 cases)

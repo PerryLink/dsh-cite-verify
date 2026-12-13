@@ -171,6 +171,8 @@ dsh plugin --profile <name> remove dsh-cite-verify
 
 ![dsh-cite-verify 基准评测：100 条冻结引用用例的真实运行 —— 存在性 precision / recall 均 1.00，字段 F1 0.9774，3 条期刊缩写误报如实列出](https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-demo.gif)
 
+*示意渲染（Illustrative mockup）：由真实命令输出渲染的示意帧，不是真实截图。*
+
 *动图是基准适配器的真实 stdout（冻结 fixture、不联网；2026-11-21 复跑）。3 条误报都是期刊缩写，如实报告而不是隐藏。*
 
 ### 基准评测 —— `dsh-research-bench` citations v0.1.0（100 条用例）

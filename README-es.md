@@ -169,7 +169,7 @@ Los valores inválidos fallan de forma explícita al montar.
 
 ## Evaluación
 
-![dsh-cite-verify benchmark: una ejecución real sobre 100 casos de cita congelados — precision y recall de existencia 1.00, F1 de campos 0.9774 y tres falsos positivos de abreviaturas de revista reportados](https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-demo.gif)
+![dsh-cite-verify benchmark: una mockup ilustrativo (salida real renderizada) sobre 100 casos de cita congelados — precision y recall de existencia 1.00, F1 de campos 0.9774 y tres falsos positivos de abreviaturas de revista reportados](https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-demo.gif)
 
 *Animado: la salida real por stdout del adaptador de benchmark sobre los fixtures congelados (sin red; reejecutado el 2026-11-21). Los tres falsos positivos son abreviaturas de revistas y se reportan, no se ocultan.*
 
