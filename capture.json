@@ -1,0 +1,62 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-cite-verify",
+  "storyboard": [
+    "$ pnpm test",
+    "$ pnpm run check"
+  ],
+  "commands": [
+    "pnpm test",
+    "pnpm run check"
+  ],
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH dsh-v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-cite-verify-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T13:55:59.910Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-cite-verify-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-t/toolview-cite-verify-20261213/session.v4.jsonl",
+      "tool": "cite_verify",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-t/spec-dsh-cite-verify.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-t/scripts/capture-real.mjs <token-url-file> toolview-cite-verify-20261213 cite_verify docs/assets/dsh-cite-verify-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "input_construction": "Tool input is constructed from the tool parameter schema to exercise the repo's offline Crossref fixture: cited fields doi 10.1000/xyz, title \"A study of things\", year 2021, venue \"Journal of Tests\"; the provider answer is the repo's test fixture test/fixtures/crossref-work.json (no network). The output is the tool's real render() text.",
+      "selectors": {
+        "tool_card": "[data-tool=\"cite_verify\"]",
+        "card_state_ok": "[data-tool=\"cite_verify\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"cite_verify\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares exactly 1 tool call; the capture targets its single [data-tool=\"cite_verify\"] card",
+        "card data-state == \"ok\" (data-variant \"others\")",
+        "card innerText contains \"cite_verify\" and the real input (doi 10.1000/xyz, title \"A study of things\", year 2021, venue \"Journal of Tests\")",
+        "output section is the tool's real render() text: \"cite_verify: warn\", the resolved Crossref record line, 3 pass + 1 warn check lines and the retraction-status warning",
+        "the output carries evidence id ev-cd217fa16b87 (immutable provider snapshot registered as evidence)",
+        "input construction recorded: the provider answer is the repo's offline test fixture test/fixtures/crossref-work.json, no network",
+        "zero page errors; viewport 1440x900; PNG <= 400 KB"
+      ],
+      "image_sha256": "c71d8a3b363dfe81e256de1ebaa5abd854d083734446f003f939459dfa84812f",
+      "image_bytes": 118807,
+      "session_fixture_sha256": "2f7f271240e28a9a066151c208ab9b1e12fc23de7a24e0510dd5388012d45d8d",
+      "spec_sha256": "d9e581c0045216be0bed8e3e61fa51c77fa41e9814b4975d08499fe476fe21ff",
+      "alt": "dsh-cite-verify real tool-result card: the cite_verify call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine Crossref metadata check (warn: the DOI exists, title and venue match; the cited year 2021 is one year off the record's 2020 and flagged near/warn; the Crossref answer is stored as an immutable snapshot and registered as evidence ev-cd217fa16b87)",
+      "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>cite_verify</code> tool result — the input is the repo's offline Crossref response fixture `test/fixtures/crossref-work.json` and the output is the tool's genuine Crossref metadata check (warn: the DOI exists, title and venue match; the cited year 2021 is one year off the record's 2020 and flagged near/warn; the Crossref answer is stored as an immutable snapshot and registered as evidence ev-cd217fa16b87). The session is a fixture built from the real tool output and loaded by the host, not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-cite-verify-tool-card-2026-12-13.png"
+}

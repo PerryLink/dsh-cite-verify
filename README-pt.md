@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-hero-en-light.webp" width="100%" alt="dsh-cite-verify: uma citação resolvida contra o Crossref — doi-exists pass, ano 2021 contra 2020 do registro warn, aviso de retratação warn — com o snapshot imutável e o id de evidência REP à direita, e o status derivado abaixo">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-cite-verify: a chamada cite_verify expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o resultado da verificação de metadados no Crossref (warn: o DOI existe, título e revista coincidem; o ano citado 2021 difere em um ano do 2020 do registo e é marcado near/warn; a resposta do Crossref fica guardada como snapshot imutável e registada como evidência ev-cd217fa16b87)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>cite_verify</code> — a entrada é o fixture offline da resposta do Crossref `test/fixtures/crossref-work.json` do repositório e a saída é resultado da verificação de metadados no Crossref (warn: o DOI existe, título e revista coincidem; o ano citado 2021 difere em um ano do 2020 do registo e é marcado near/warn; a resposta do Crossref fica guardada como snapshot imutável e registada como evidência ev-cd217fa16b87). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-cite-verify
 
-Versão atual `0.2.11`。
+Versão atual `0.2.12`。
 
 **Verifique se uma citação existe — e se seus metadados estão corretos.**
 
@@ -36,6 +35,8 @@ Versão atual `0.2.11`。
 </picture>
 
 *Estrutura: resolver → comparar → registrar; `checks[]` e `status` são as duas saídas, e uma falha de rede é `unchecked` em vez de uma falha da citação. Os rótulos de token dentro do diagrama são os nomes reais das ferramentas e das verificações, então a mesma imagem serve aos cinco idiomas.*
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-cite-verify-tool-card-2026-12-13.png`: `cite_verify` foi executada de verdade sobre o fixture offline da resposta do Crossref `test/fixtures/crossref-work.json` do repositório (execução local de `tool.execute()` + `tool.output.render()`; as entradas e respostas dos fornecedores vêm de fixtures do repositório ou recursos incluídos, e a construção da entrada está registada no `capture.json` ao lado); a sua saída foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH dsh-v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas e continuam a ser mockups ilustrativos.
 
 ## O que não faz
 

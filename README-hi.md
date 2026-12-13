@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-hero-en-light.webp" width="100%" alt="dsh-cite-verify: Crossref के सामने हल की गई एक साइटेशन — doi-exists pass, रिकॉर्ड के 2020 के मुकाबले 2021 वर्ष warn, एक रिट्रैक्शन सूचना warn — दाईं ओर अपरिवर्तनीय स्नैपशॉट और REP एविडेंस id, नीचे व्युत्पन्न status">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-tool-card-2026-12-13.png" width="100%" alt="dsh-cite-verify का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में cite_verify कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और Crossref मेटाडेटा जाँच परिणाम (warn: DOI मौजूद है, शीर्षक और पत्रिका मेल खाते हैं; उद्धृत वर्ष 2021 रिकॉर्ड के 2020 से एक वर्ष भिन्न है और near/warn दर्ज हुआ; Crossref का उत्तर अपरिवर्तनीय स्नैपशॉट के रूप में संग्रहीत और ev-cd217fa16b87 के रूप में दर्ज)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>cite_verify</code> टूल-परिणाम का Web UI रेंडर — इनपुट रिपॉज़िटरी का ऑफ़लाइन Crossref उत्तर fixture `test/fixtures/crossref-work.json` है और आउटपुट Crossref मेटाडेटा जाँच परिणाम (warn: DOI मौजूद है, शीर्षक और पत्रिका मेल खाते हैं; उद्धृत वर्ष 2021 रिकॉर्ड के 2020 से एक वर्ष भिन्न है और near/warn दर्ज हुआ; Crossref का उत्तर अपरिवर्तनीय स्नैपशॉट के रूप में संग्रहीत और ev-cd217fa16b87 के रूप में दर्ज)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-cite-verify
 
-वर्तमान संस्करण `0.2.11`।
+वर्तमान संस्करण `0.2.12`।
 
 **सत्यापित करें कि कोई साइटेशन मौजूद है — और उसका मेटाडेटा सही भी है।**
 
@@ -36,6 +35,8 @@
 </picture>
 
 *संरचना: हल करना → तुलना करना → दर्ज करना; `checks[]` और `status` दो आउटपुट हैं, और नेटवर्क विफलता `unchecked` होती है, साइटेशन की विफलता नहीं। डायग्राम के अंदर टोकन लेबल असली टूल और जाँचों के नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम आता है।*
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-cite-verify-tool-card-2026-12-13.png`: `cite_verify` रिपॉज़िटरी का ऑफ़लाइन Crossref उत्तर fixture `test/fixtures/crossref-work.json` पर वास्तव में चलाया गया (स्थानीय रूप से `tool.execute()` + `tool.output.render()`; इनपुट और provider उत्तर रिपॉज़िटरी के टेस्ट fixtures या बंडल संसाधनों से हैं, और इनपुट निर्माण पास के `capture.json` में दर्ज है); इसका आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
 
 ## यह क्या नहीं करता
 

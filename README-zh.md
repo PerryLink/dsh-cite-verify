@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-hero-zh-light.webp" width="100%" alt="dsh-cite-verify 配图：一条引用在 Crossref 解析后逐字段核对——doi-exists 通过、引用年份 2021 与记录 2020 不符记 warn、记录带撤稿通知记 warn；右侧是不可变快照与 REP 证据编号，底部是由检查推导出的 status">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-cite-verify/main/docs/assets/dsh-cite-verify-tool-card-2026-12-13.png" width="100%" alt="dsh-cite-verify 真实工具结果卡片：DeepSeek Harness Web UI 中 cite_verify 工具调用展开后的输入参数与工具真实返回的Crossref 元数据核对结果（warn：DOI 真实存在，标题与期刊匹配；引文年份 2021 与记录 2020 差 1 年判 near/warn；Crossref 原始回答已存成不可变快照并登记为证据 ev-cd217fa16b87）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>cite_verify</code> 工具结果的真实渲染——输入为仓内 `test/fixtures/crossref-work.json`（Crossref 回答的离线夹具），输出是工具真实返回的Crossref 元数据核对结果（warn：DOI 真实存在，标题与期刊匹配；引文年份 2021 与记录 2020 差 1 年判 near/warn；Crossref 原始回答已存成不可变快照并登记为证据 ev-cd217fa16b87）。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-cite-verify
 
-当前版本 `0.2.11`。
+当前版本 `0.2.12`。
 
 **核验一条引用确实存在 —— 并核验它的元数据是否正确。**
 
@@ -36,6 +35,8 @@
 </picture>
 
 *结构：解析 → 比对 → 记录；`checks[]` 与 `status` 是两条输出，网络失败记为 `unchecked` 而不是引用失败。图内只有工具名与检查名，五语共用同一张结构图。*
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-cite-verify-tool-card-2026-12-13.png`：`cite_verify` 在仓内 `test/fixtures/crossref-work.json`（Crossref 回答的离线夹具）上真实运行（本地执行 `tool.execute()` + `tool.output.render()`；输入与 provider 回答取自仓内测试夹具或内置资源，构造说明记在同目录 `capture.json`），其输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
 ## 它不做什么
 

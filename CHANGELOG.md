@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.12] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-cite-verify-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool result is this plugin's genuine `cite_verify` output on the repo's offline Crossref fixture `test/fixtures/crossref-work.json` (DOI 10.1000/xyz resolved; title and venue match; cited year 2021 against the record's 2020 flagged near/warn; evidence ev-cd217fa16b87). `capture.json` (new) and `screenshots.json` (new) record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256, plus how the input was constructed (the provider answer is the repo's offline test fixture; no network). README version lines synced to 0.2.12; `src/version.ts` bumped with `package.json`. Generated banner/flow/demo images stay in docs/assets as illustrative mockups. No code/API change.
+
 ## [0.2.11] - 2026-12-13
 
 ### Fixed
