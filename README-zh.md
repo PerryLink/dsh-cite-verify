@@ -7,6 +7,8 @@
 
 # dsh-cite-verify
 
+当前版本 `0.2.11`。
+
 **核验一条引用确实存在 —— 并核验它的元数据是否正确。**
 
 *DOI / PMID / arXiv / BibTeX → 数据源自己的回答、逐字段核对、内容寻址的快照，以及一条 REP 证据记录。`not_found` 只作为 skipped 报告，绝不当作造假。*

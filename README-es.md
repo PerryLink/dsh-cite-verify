@@ -7,6 +7,8 @@
 
 # dsh-cite-verify
 
+Versión actual `0.2.11`。
+
 **Verifica que una cita existe — y que sus metadatos son correctos.**
 
 *DOI / PMID / arXiv / BibTeX → la respuesta del propio proveedor, comprobaciones campo por campo, una instantánea direccionada por contenido y un registro de evidencia REP. `not_found` se informa como skipped, nunca como fabricación.*
