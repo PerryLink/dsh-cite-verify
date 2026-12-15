@@ -38,6 +38,24 @@ describe('evaluateClaimSupport', () => {
     expect(result.negationConflict).toBe(true)
   })
 
+  it('does not treat common non-negating CJK compounds as negation', () => {
+    const result = evaluateClaimSupport(
+      '该研究预计未来市场将增长。',
+      '该研究预计市场将增长。',
+    )
+    expect(result.negationConflict).toBe(false)
+    expect(result.verdict).not.toBe('contradicted')
+  })
+
+  it('still detects a real CJK negation', () => {
+    const result = evaluateClaimSupport(
+      '该药物不能降低死亡率。',
+      '该药物降低死亡率。',
+    )
+    expect(result.negationConflict).toBe(true)
+    expect(result.verdict).toBe('contradicted')
+  })
+
   it('is unchecked without a passage', () => {
     const result = evaluateClaimSupport('The drug reduced mortality.', undefined)
     expect(result.verdict).toBe('unchecked')

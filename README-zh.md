@@ -6,7 +6,7 @@
 
 # dsh-cite-verify
 
-当前版本 `0.2.12`。
+当前版本 `0.2.13`。
 
 **核验一条引用确实存在 —— 并核验它的元数据是否正确。**
 
@@ -15,7 +15,7 @@
 [English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
 
 </div>
 
@@ -51,9 +51,9 @@ README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-cite-veri
 
 | | |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.3.0-rc.1`**（2026-12-12 实测）；peer 区间 `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
+| DeepSeek Harness | `dsh-v0.3.0-rc.1`（最近核验 2026-12-12）；`engines.dsh`：`>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；DSH peer 包范围见 `package.json`。 |
 | Node | `^22.19.0 \|\| >=24.9.0`（实测 `24.22.1`），仅 ESM |
-| Peer | `@perrylink/dsh-research-core ^0.1.0`、`@deepseek-ai/cordis ^4.0.5-alpha.1`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery ^3.18.5-alpha.1` |
+| Peer | `@perrylink/dsh-research-core ^0.1.0`、`@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.4`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.4` |
 | 运行时依赖 | **零** |
 
 ```sh
@@ -124,7 +124,7 @@ dsh plugin --profile <name> remove dsh-cite-verify
 | `metadata-match`（年份） | 完全一致 | ±1 记 `warn`，否则记 `fail` | — |
 | `metadata-match`（期刊/会议） | 相似度 ≥ 0.6 | 记 `warn` | — |
 | `metadata-match`（页码） | 规范化后相等 | 记 `warn` | — |
-| `version-match` | 两个标识符的标题一致 | 不一致时记 `warn` | — |
+| `version-match` | 其余每个标识符的标题都与主记录一致 | 不一致时记 `warn` | — |
 | `retraction` | — | 记录带有更新通知时记 `warn` | — |
 
 `not_found` **必须**记为 `skipped`（由 REP core 存储与 schema 强制）。它既不是造假的证据，也不是清白的证据。

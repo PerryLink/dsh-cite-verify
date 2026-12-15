@@ -259,7 +259,7 @@ async function fetchOutcome(
   const key = `${lookup.provider}:${lookup.identifier}`
   if (deps.fresh !== true) {
     const cached = await deps.cache.get(key)
-    if (cached !== undefined) {
+    if (cached !== undefined && cached.provider === lookup.provider && cached.url !== '') {
       if (cached.status === 404) return { kind: 'not_found', url: cached.url }
       return { kind: 'found', record: lookup.parse(cached.body), body: cached.body, mediaType: lookup.mediaType, url: cached.url }
     }
@@ -360,11 +360,6 @@ export async function verifyCitation(input: CitationInput, deps: VerifyDeps): Pr
       mediaType: 'application/xml',
     })
   }
-  if (lookups.length > 2) {
-    warnings.push('more than two identifiers were given; only the first two were resolved')
-    lookups.length = 2
-  }
-
   let primary: CitationRecord | undefined
   let snapshot: VerificationSnapshot | undefined
   let sawNotFound = false
@@ -436,6 +431,14 @@ export async function verifyCitation(input: CitationInput, deps: VerifyDeps): Pr
         { expected: expected.title, actual: primary.title, key: 'title' },
       ),
     )
+  } else if (expected.title !== undefined) {
+    checks.push(
+      check(subject, 'metadata-match', 'warn', `title: cited "${expected.title}", but the record has no title`, {
+        expected: expected.title,
+        actual: null,
+        key: 'title',
+      }),
+    )
   }
   if (expected.authors.length > 0 && primary.authors.length > 0) {
     const comparison = compareAuthors(expected.authors, primary.authors)
@@ -451,6 +454,14 @@ export async function verifyCitation(input: CitationInput, deps: VerifyDeps): Pr
         { expected: expected.authors, actual: primary.authors, key: 'authors' },
       ),
     )
+  } else if (expected.authors.length > 0) {
+    checks.push(
+      check(subject, 'metadata-match', 'warn', `authors: cited ${expected.authors.join('; ')}, but the record has no authors`, {
+        expected: expected.authors,
+        actual: null,
+        key: 'authors',
+      }),
+    )
   }
   if (expected.year !== undefined && primary.year !== undefined) {
     const comparison = compareYear(expected.year, primary.year)
@@ -459,6 +470,14 @@ export async function verifyCitation(input: CitationInput, deps: VerifyDeps): Pr
       check(subject, 'metadata-match', status, `year: cited ${expected.year}, record ${primary.year} (${comparison})`, {
         expected: expected.year,
         actual: primary.year,
+        key: 'year',
+      }),
+    )
+  } else if (expected.year !== undefined) {
+    checks.push(
+      check(subject, 'metadata-match', 'warn', `year: cited ${expected.year}, but the record has no year`, {
+        expected: expected.year,
+        actual: null,
         key: 'year',
       }),
     )
@@ -476,6 +495,14 @@ export async function verifyCitation(input: CitationInput, deps: VerifyDeps): Pr
         { expected: expected.venue, actual: primary.venue, key: 'venue' },
       ),
     )
+  } else if (expected.venue !== undefined) {
+    checks.push(
+      check(subject, 'metadata-match', 'warn', `venue: cited "${expected.venue}", but the record has no venue`, {
+        expected: expected.venue,
+        actual: null,
+        key: 'venue',
+      }),
+    )
   }
   if (expected.pages !== undefined && primary.pages !== undefined) {
     const same = normalizeText(expected.pages) === normalizeText(primary.pages)
@@ -486,16 +513,24 @@ export async function verifyCitation(input: CitationInput, deps: VerifyDeps): Pr
         key: 'pages',
       }),
     )
+  } else if (expected.pages !== undefined) {
+    checks.push(
+      check(subject, 'metadata-match', 'warn', `pages: cited "${expected.pages}", but the record has no pages`, {
+        expected: expected.pages,
+        actual: null,
+        key: 'pages',
+      }),
+    )
   }
   if (records.length > 1) {
     const first = records[0]!
-    const second = records[1]!
-    if (first.title !== undefined && second.title !== undefined) {
-      const value = similarity(first.title, second.title)
+    for (const other of records.slice(1)) {
+      if (first.title === undefined || other.title === undefined) continue
+      const value = similarity(first.title, other.title)
       checks.push(
         check(subject, 'version-match', value >= deps.titleThreshold ? 'pass' : 'warn', `two sources agree on the title (similarity ${value.toFixed(4)})`, {
           expected: { provider: first.provider, title: first.title },
-          actual: { provider: second.provider, title: second.title },
+          actual: { provider: other.provider, title: other.title },
           key: 'version',
         }),
       )

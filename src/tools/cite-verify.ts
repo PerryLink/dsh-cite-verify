@@ -112,9 +112,10 @@ export function makeCiteVerifyTool(runtime: CiteVerifyRuntime) {
       },
     },
     async execute(args: unknown) {
-      const input = args as Parameters<CiteVerifyRuntime['verify']>[0]
+      const request = args as Parameters<CiteVerifyRuntime['verify']>[0] & { fresh?: boolean }
+      const { fresh, ...input } = request
       try {
-        const result = await runtime.verify(input)
+        const result = await runtime.verify(input, fresh === true ? { fresh: true } : {})
         return {
           ok: true as const,
           status: result.status,

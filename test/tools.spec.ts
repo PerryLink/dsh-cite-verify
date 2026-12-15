@@ -155,4 +155,23 @@ describe('tool interfaces', () => {
     expect(value.bibtex).toContain('@article{k,')
     expect(value.diffs.length).toBeGreaterThan(0)
   })
+
+  it('honours fresh in cite_verify and cite_fix', async () => {
+    const scripted = scriptedClient([
+      { match: 'api.crossref.org/works/10.1000/xyz', body: await fixture('crossref-work.json') },
+    ])
+    const rt = new CiteVerifyRuntime({ config: resolveConfig({ root }), client: scripted.client, now: () => AT })
+    const verifyTool = makeCiteVerifyTool(rt)
+    const fixTool = makeCiteFixTool(rt)
+    await verifyTool.execute({ doi: '10.1000/xyz', title: 'A study of things' }, EXEC)
+    expect(scripted.calls).toHaveLength(1)
+    await verifyTool.execute({ doi: '10.1000/xyz', title: 'A study of things' }, EXEC)
+    expect(scripted.calls).toHaveLength(1)
+    await verifyTool.execute({ doi: '10.1000/xyz', fresh: true }, EXEC)
+    expect(scripted.calls).toHaveLength(2)
+    await fixTool.execute({ bibtex: '@article{k, title={Wrong}, doi={10.1000/xyz}}' }, EXEC)
+    expect(scripted.calls).toHaveLength(2)
+    await fixTool.execute({ bibtex: '@article{k, title={Wrong}, doi={10.1000/xyz}}', fresh: true }, EXEC)
+    expect(scripted.calls).toHaveLength(3)
+  })
 })

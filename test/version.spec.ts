@@ -29,7 +29,7 @@ describe('package contract', () => {
     expect(pkg['dsh']).toEqual({ manifestVersion: 1, bundle: { patch: './cordis.patch.yml' } })
     expect(pkg['files']).toContain('lib')
     const engines = pkg['engines'] as Record<string, string>
-    expect(engines['dsh']).toContain('>=0.2.1-0 <0.3.0')
+    expect(engines['dsh']).toContain('>=0.2.1-0 <0.4.0-0')
     expect(engines['node']).toBe('^22.19.0 || >=24.9.0')
     expect((pkg['peerDependencies'] as Record<string, string>)['@perrylink/dsh-research-core']).toBe('^0.1.0')
     expect(pkg['dependencies']).toEqual({})

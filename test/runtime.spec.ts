@@ -3,7 +3,7 @@
  * @module test/runtime.spec
  */
 
-import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { validateRep } from '@perrylink/dsh-research-core'
@@ -91,6 +91,18 @@ describe('verify', () => {
     await expect(later.verify({ doi: '10.1000/xyz', title: 'A different expectation' }, { fresh: true })).resolves.toMatchObject({
       ok: true,
     })
+  })
+
+  it('can verify without persisting evidence and writes the cache under root/cache', async () => {
+    const { rt } = await runtime()
+    const result = await rt.verify({ doi: '10.1000/xyz' }, { persist: false })
+    expect(result.resolved?.provider).toBe('crossref')
+    expect(result.evidenceId).toBeUndefined()
+    expect(result.recordPath).toBeUndefined()
+    await expect(readdir(path.join(root, 'records'))).rejects.toThrow()
+    const cacheEntries = await readdir(path.join(root, 'cache'))
+    expect(cacheEntries.some(name => name.endsWith('.json'))).toBe(true)
+    await expect(readdir(path.join(root, 'cache', 'cache'))).rejects.toThrow()
   })
 })
 

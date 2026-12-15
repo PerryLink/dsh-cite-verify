@@ -54,4 +54,25 @@ describe('provider abstracts', () => {
     expect(result.verdict).toBe('supported')
     expect(result.warnings).toContain('no quote was supplied; used the provider abstract as the passage')
   })
+
+  it('resolves citation metadata without persisting evidence', async () => {
+    let seenOptions: Record<string, unknown> | undefined
+    const runtime = {
+      async verify(_input: unknown, options?: Record<string, unknown>) {
+        seenOptions = options
+        return {
+          ok: true,
+          status: 'ok',
+          notFound: false,
+          lookupError: false,
+          checks: [],
+          warnings: [],
+          resolved: { provider: 'crossref', title: 'Example', authors: [], abstract: 'A 32% reduction.' },
+        }
+      },
+    }
+    const tool = makeClaimSupportTool(runtime as never)
+    await tool.execute({ claim: 'A 32% reduction was reported.', doi: '10.1000/example' }, {} as never)
+    expect(seenOptions).toEqual({ persist: false })
+  })
 })

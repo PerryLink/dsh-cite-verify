@@ -3,7 +3,8 @@
  * @module test/verify.spec
  */
 
-import { mkdtemp, rm } from 'node:fs/promises'
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -144,6 +145,17 @@ describe('verifyCitation', () => {
     expect(outcome.resolved?.title).toBe('A study of things')
   })
 
+  it('reports an unparseable arXiv response as a lookup failure, not not_found', async () => {
+    const outcome = await verifyCitation(
+      { arxiv: '2401.00001' },
+      await deps([{ match: 'export.arxiv.org', body: '<feed><not-an-entry>' }]),
+    )
+    expect(outcome.lookupError).toBe(true)
+    expect(outcome.notFound).toBe(false)
+    const failure = outcome.checks.find(check => check.code === 'parse_failed')
+    expect(failure).toBeDefined()
+  })
+
   it('seeds expectations from BibTeX', async () => {
     const bibtex = '@article{doe2020, title={A study of things}, author={Doe, Jane and Roe, Richard}, year={2020}, journal={Journal of Tests}, doi={10.1000/xyz}}'
     const outcome = await verifyCitation({ bibtex }, await deps(await crossrefRoutes()))
@@ -164,6 +176,41 @@ describe('verifyCitation', () => {
     const outcome = await verifyCitation({ doi: '10.1000/xyz', pmid: '12345' }, await deps(await crossrefRoutes()))
     const version = outcome.checks.find(check => check.check === 'version-match')
     expect(version?.status).toBe('pass')
+  })
+
+  it('resolves all three identifiers and cross-checks every additional title', async () => {
+    const environment = await deps(await crossrefRoutes())
+    const outcome = await verifyCitation({ doi: '10.1000/xyz', pmid: '12345', arxiv: '2401.00001' }, environment)
+    expect(environment.calls).toHaveLength(3)
+    const versions = outcome.checks.filter(check => check.check === 'version-match')
+    expect(versions).toHaveLength(2)
+    expect(versions.every(check => check.status === 'pass')).toBe(true)
+    expect(outcome.warnings.join(' ')).not.toContain('only the first two')
+  })
+
+  it('warns instead of silently skipping an expected field missing from the record', async () => {
+    const outcome = await verifyCitation(
+      { doi: '10.1000/notitle', title: 'A study of things' },
+      await deps([{ match: 'api.crossref.org/works/10.1000/notitle', body: JSON.stringify({ message: { DOI: '10.1000/notitle' } }) }]),
+    )
+    expect(outcome.status).toBe('warn')
+    expect(outcome.checks.some(check => check.check === 'metadata-match' && check.status === 'warn' && check.detail.includes('no title'))).toBe(true)
+  })
+
+  it('ignores cache entries for another provider or with malformed metadata', async () => {
+    await verifyCitation({ doi: '10.1000/xyz' }, await deps(await crossrefRoutes()))
+    const file = path.join(cacheRoot, 'cache', `${createHash('sha256').update('crossref:10.1000/xyz').digest('hex')}.json`)
+    await writeFile(file, JSON.stringify({
+      provider: 'pubmed', at: AT.getTime(), url: 'https://eutils.ncbi.nlm.nih.gov/x', status: 200, body: '{}', contentType: 'application/json',
+    }), 'utf8')
+    const second = await deps(await crossrefRoutes())
+    const outcome = await verifyCitation({ doi: '10.1000/xyz' }, second)
+    expect(outcome.resolved?.provider).toBe('crossref')
+    expect(second.calls).toHaveLength(1)
+    await writeFile(file, JSON.stringify({ provider: 'crossref', at: 'not-a-number', url: 'x', status: 200, body: '{}', contentType: 'application/json' }), 'utf8')
+    const third = await deps(await crossrefRoutes())
+    await verifyCitation({ doi: '10.1000/xyz' }, third)
+    expect(third.calls).toHaveLength(1)
   })
 
   it('rejects invalid identifiers and missing identifiers', async () => {

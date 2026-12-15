@@ -247,9 +247,5 @@ export async function lookupArxiv(client: HttpClient, arxivId: string): Promise<
   if (response.status >= 400) {
     throw new CiteNetworkError('http_error', `arXiv returned HTTP ${response.status} for ${arxivId}`, response.status)
   }
-  try {
-    return { kind: 'found', record: parseArxiv(response.body, arxivId), body: response.body, mediaType: 'application/xml', url: response.url }
-  } catch {
-    return { kind: 'not_found', url }
-  }
+  return { kind: 'found', record: parseArxiv(response.body, arxivId), body: response.body, mediaType: 'application/xml', url: response.url }
 }

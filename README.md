@@ -6,7 +6,7 @@
 
 # dsh-cite-verify
 
-Current version `0.2.12`.
+Current version `0.2.13`.
 
 **Verify that a citation exists — and that its metadata is right.**
 
@@ -15,7 +15,7 @@ Current version `0.2.12`.
 [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
 
 </div>
 
@@ -52,9 +52,9 @@ The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-
 
 | | |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.3.0-rc.1`** (verified 2026-12-12); peer line `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
+| DeepSeek Harness | `dsh-v0.3.0-rc.1` (verified 2026-12-12); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer package ranges are in `package.json`. |
 | Node | `^22.19.0 \|\| >=24.9.0` (tested on `24.22.1`), ESM only |
-| Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1` |
+| Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.4`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.4` |
 | Runtime dependencies | **zero** |
 
 ```sh
@@ -71,7 +71,7 @@ When `ctx.researchEvidence` is mounted the evidence goes there; otherwise the pl
 
 | Parameter | Type | Notes |
 |---|---|---|
-| `doi` / `pmid` / `arxiv` | string | at least one identifier (or `bibtex`) |
+| `doi` / `pmid` / `arxiv` | string | at least one identifier (or `bibtex`); every supplied identifier is resolved |
 | `bibtex` | string | entry supplies the identifier **and** the expected fields |
 | `title`, `authors`, `year`, `venue`, `pages` | | fields as cited, compared against the record |
 | `fresh` | boolean | bypass the response cache |
@@ -81,6 +81,8 @@ Returns `{ ok, status, notFound, lookupError, resolved, checks[], evidenceId, re
 `notFound` is true **only** when no provider returned a record, at least one definitively returned 404, and no lookup failed. `lookupError` is true when a network failure, timeout, 5xx or unparsable response prevented a check — that answer is `unchecked` and must not be read as “no record found”. If one identifier fails while another resolves, the record is still returned with `lookupError: true`.
 
 `status` is derived from the checks: any `fail` → `fail`, any `warn` → `warn`, any `pass` → `ok`, nothing checked → `unchecked`.
+
+Metadata fields are compared against the primary record (resolution order DOI → PMID → arXiv); each additional resolved record is cross-checked on the title. If the primary record lacks a cited field, that field's `metadata-match` check is `warn` (never silently skipped).
 
 ### `cite_claim_support`
 
@@ -140,7 +142,7 @@ Network failures never become citation failures: they appear as `skipped` checks
 | `metadata-match` (year) | exact | `warn` ±1, `fail` otherwise | — |
 | `metadata-match` (venue) | similarity ≥ 0.6 | `warn` | — |
 | `metadata-match` (pages) | normalized equality | `warn` | — |
-| `version-match` | two identifiers agree on the title | `warn` on disagreement | — |
+| `version-match` | every additional identifier agrees with the primary on the title | `warn` on disagreement | — |
 | `retraction` | — | `warn` when the record carries an update notice | — |
 
 `not_found` **must** be recorded as `skipped` (enforced by the REP core store and schema). It is not evidence of fabrication and not evidence of cleanliness.

@@ -6,7 +6,7 @@
 
 # dsh-cite-verify
 
-Versión actual `0.2.12`。
+Versión actual `0.2.13`。
 
 **Verifica que una cita existe — y que sus metadatos son correctos.**
 
@@ -15,7 +15,7 @@ Versión actual `0.2.12`。
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
 
 </div>
 
@@ -51,9 +51,9 @@ El hero del README es ahora una **captura real de la tarjeta de resultado de la 
 
 | | |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.3.0-rc.1`** (verificado 2026-12-12); línea peer `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
+| DeepSeek Harness | `dsh-v0.3.0-rc.1` (verificado 2026-12-12); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; los rangos de peers DSH están en `package.json`. |
 | Node | `^22.19.0 \|\| >=24.9.0` (probado en `24.22.1`), solo ESM |
-| Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1` |
+| Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.4`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.4` |
 | Dependencias en tiempo de ejecución | **cero** |
 
 ```sh
@@ -124,7 +124,7 @@ Los fallos de red nunca se convierten en fallos de cita: aparecen como comprobac
 | `metadata-match` (año) | exacto | `warn` ±1, `fail` en otro caso | — |
 | `metadata-match` (revista/evento) | similitud ≥ 0.6 | `warn` | — |
 | `metadata-match` (páginas) | igualdad normalizada | `warn` | — |
-| `version-match` | dos identificadores coinciden en el título | `warn` si discrepan | — |
+| `version-match` | cada identificador adicional coincide en el título con el principal | `warn` si discrepan | — |
 | `retraction` | — | `warn` cuando el registro lleva un aviso de actualización | — |
 
 `not_found` **debe** registrarse como `skipped` (lo imponen el almacén core de REP y el esquema). No es evidencia de fabricación ni evidencia de limpieza.

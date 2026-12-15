@@ -56,6 +56,31 @@ describe('requests', () => {
     expect(calls).toEqual(['https://api.crossref.org/works/10.1/x'])
   })
 
+  it('serializes concurrent requests to the same host with the minimum interval', async () => {
+    const starts: number[] = []
+    let now = 1_000
+    const fetchImpl = async (): Promise<Response> => {
+      starts.push(now)
+      return new Response('{}', { status: 200 })
+    }
+    const c = createHttpClient({
+      fetchImpl,
+      timeoutMs: 1_000,
+      minIntervalMs: 150,
+      retries: 0,
+      maxRedirects: 0,
+      userAgent: 'test-agent',
+      now: () => now,
+      sleep: async ms => { now += ms },
+    })
+    await Promise.all([
+      c.get('https://api.crossref.org/works/10.1/a'),
+      c.get('https://api.crossref.org/works/10.1/b'),
+    ])
+    expect(starts).toHaveLength(2)
+    expect(starts[1]! - starts[0]!).toBeGreaterThanOrEqual(150)
+  })
+
   it('follows an allowlisted redirect and re-validates the hop', async () => {
     const { fetchImpl, calls } = fetchQueue([
       { status: 302, location: 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed' },
@@ -85,6 +110,27 @@ describe('requests', () => {
     const response = await client(fetchImpl).get('https://api.crossref.org/works/10.1/x')
     expect(response.status).toBe(200)
     expect(calls).toHaveLength(2)
+  })
+
+  it('releases an unread response body before a retry or redirect', async () => {
+    let cancelled = 0
+    let calls = 0
+    const unread = (status: number, location?: string): Response => new Response(
+      new ReadableStream({
+        start(controller) { controller.enqueue(new TextEncoder().encode('x')) },
+        cancel() { cancelled += 1 },
+      }),
+      { status, ...(location === undefined ? {} : { headers: { location } }) },
+    )
+    const fetchImpl = async (): Promise<Response> => {
+      calls += 1
+      if (calls === 1) return unread(503)
+      if (calls === 2) return unread(302, 'https://api.crossref.org/works/10.1/y')
+      return new Response('ok', { status: 200 })
+    }
+    const response = await client(fetchImpl).get('https://api.crossref.org/works/10.1/x')
+    expect(response.body).toBe('ok')
+    expect(cancelled).toBe(2)
   })
 
   it('maps a fetch rejection to a network error', async () => {

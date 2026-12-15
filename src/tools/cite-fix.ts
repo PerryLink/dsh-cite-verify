@@ -89,9 +89,10 @@ export function makeCiteFixTool(runtime: CiteVerifyRuntime) {
       },
     },
     async execute(args: unknown) {
-      const input = args as Parameters<CiteVerifyRuntime['fix']>[0]
+      const request = args as Parameters<CiteVerifyRuntime['fix']>[0] & { fresh?: boolean }
+      const { fresh, ...input } = request
       try {
-        const result: CiteFixResult = await runtime.fix(input)
+        const result: CiteFixResult = await runtime.fix(input, fresh === true ? { fresh: true } : {})
         return {
           ok: true as const,
           bibtex: result.bibtex,

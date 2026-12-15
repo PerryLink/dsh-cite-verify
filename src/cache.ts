@@ -54,8 +54,17 @@ export class ResponseCache {
     if (this.#ttlMs <= 0) return undefined
     try {
       const parsed = JSON.parse(await readFile(this.#file(key), 'utf8')) as CacheEntry
-      if (typeof parsed.at !== 'number' || typeof parsed.body !== 'string') return undefined
-      if (this.#now() - parsed.at > this.#ttlMs) return undefined
+      if (
+        typeof parsed.provider !== 'string'
+        || typeof parsed.at !== 'number'
+        || !Number.isFinite(parsed.at)
+        || typeof parsed.url !== 'string'
+        || typeof parsed.status !== 'number'
+        || typeof parsed.body !== 'string'
+        || typeof parsed.contentType !== 'string'
+      ) return undefined
+      const age = this.#now() - parsed.at
+      if (age < 0 || age > this.#ttlMs) return undefined
       return parsed
     } catch {
       return undefined

@@ -6,7 +6,7 @@
 
 # dsh-cite-verify
 
-वर्तमान संस्करण `0.2.12`।
+वर्तमान संस्करण `0.2.13`।
 
 **सत्यापित करें कि कोई साइटेशन मौजूद है — और उसका मेटाडेटा सही भी है।**
 
@@ -15,7 +15,7 @@
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
+[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
 
 </div>
 
@@ -51,9 +51,9 @@ README का hero अब **वास्तविक टूल-परिणा�
 
 | | |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.3.0-rc.1`** (2026-12-12 को सत्यापित); peer लाइन `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
+| DeepSeek Harness | `dsh-v0.3.0-rc.1` (2026-12-12 को सत्यापित); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer श्रेणियाँ `package.json` में हैं। |
 | Node | `^22.19.0 \|\| >=24.9.0` (`24.22.1` पर परीक्षित), केवल ESM |
-| Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1` |
+| Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.4`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.4` |
 | रनटाइम निर्भरताएँ | **शून्य** |
 
 ```sh
@@ -124,7 +124,7 @@ dsh plugin --profile <name> remove dsh-cite-verify
 | `metadata-match` (वर्ष) | सटीक | ±1 पर `warn`, अन्यथा `fail` | — |
 | `metadata-match` (पत्रिका/सम्मेलन) | समानता ≥ 0.6 | `warn` | — |
 | `metadata-match` (पृष्ठ) | सामान्यीकृत समानता | `warn` | — |
-| `version-match` | दो पहचानकर्ता शीर्षक पर सहमत | असमानता पर `warn` | — |
+| `version-match` | प्रत्येक अतिरिक्त पहचानकर्ता शीर्षक पर प्राथमिक से सहमत होता है | असमानता पर `warn` | — |
 | `retraction` | — | जब रिकॉर्ड में अपडेट सूचना हो तो `warn` | — |
 
 `not_found` को **अनिवार्य रूप से** `skipped` के रूप में दर्ज किया जाना चाहिए (REP core स्टोर और स्कीमा इसे लागू करते हैं)। यह न फ़ैब्रिकेशन का सबूत है और न साफ़-सुथरेपन का सबूत।

@@ -56,7 +56,12 @@ function numbersOf(text: string): string[] {
 }
 
 function hasNegation(text: string): boolean {
-  return /\b(?:not|no|never|without|none|neither|nor)\b|不|没|无|未|非/iu.test(text)
+  const latin = /\b(?:not|no|never|without|none|neither|nor|cannot)\b|n't\b/iu.test(text)
+  // CJK negation characters are also common inside non-negating words
+  // (未来, 非常, 不断, ...). Strip those compounds before testing the chars.
+  const cjk = text
+    .replace(/未来|非常|不断|不仅|不少|不同|不论|不管|无论|无锡|非正式|非法|非政府|非营利|非线性|非零|不过|不久|不妨|不禁|不料|不如|不得不/gu, '')
+  return latin || /不|没|无|未|非/u.test(cjk)
 }
 
 export interface ClaimSupportEvaluation {
@@ -173,7 +178,7 @@ export function makeClaimSupportTool(runtime: CiteVerifyRuntime) {
             ...(args.pmid === undefined ? {} : { pmid: args.pmid }),
             ...(args.arxiv === undefined ? {} : { arxiv: args.arxiv }),
             ...(args.bibtex === undefined ? {} : { bibtex: args.bibtex }),
-          })
+          }, { persist: false })
           citation = verified.resolved === undefined
             ? undefined
             : { ...verified.resolved, authors: [...verified.resolved.authors] }

@@ -206,7 +206,7 @@ export class CiteVerifyRuntime {
         userAgent: options.config.userAgent,
         now: () => this.#now().getTime(),
       })
-    this.#cache = options.cache ?? new ResponseCache(path.join(options.config.root, 'cache'), options.config.cacheTtlMs, () => this.#now().getTime())
+    this.#cache = options.cache ?? new ResponseCache(options.config.root, options.config.cacheTtlMs, () => this.#now().getTime())
   }
 
   /** Current ISO timestamp. */
@@ -304,10 +304,11 @@ export class CiteVerifyRuntime {
   /**
    * Verify one citation end to end.
    * @param input - identifiers / BibTeX / expected fields.
-   * @param options - `fresh` bypasses the cache.
+   * @param options - `fresh` bypasses the cache; `persist: false` resolves
+   *   without writing evidence or a REP record.
    * @returns the result (evidence registered when a record was found).
    */
-  async verify(input: CitationInput, options: { fresh?: boolean } = {}): Promise<CiteVerifyResult> {
+  async verify(input: CitationInput, options: { fresh?: boolean; persist?: boolean } = {}): Promise<CiteVerifyResult> {
     let outcome: VerificationOutcome
     try {
       outcome = await verifyCitation(input, {
@@ -332,6 +333,7 @@ export class CiteVerifyRuntime {
       ...(outcome.resolved === undefined ? {} : { resolved: outcome.resolved }),
     }
     if (outcome.resolved === undefined) return base
+    if (options.persist === false) return base
     const stored = await this.#storeEvidence(outcome, outcome.resolved, input)
     return {
       ...base,
