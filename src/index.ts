@@ -75,6 +75,12 @@ export { makeCiteExportTool } from './tools/cite-export.ts'
 export type { CiteExportFailure, CiteExportValue } from './tools/cite-export.ts'
 export { CITATION_STYLES, exportCitation, isCitationStyle, parseName } from './export.ts'
 export type { CitationExport, CitationExtras, CitationStyle } from './export.ts'
+export {
+  DEFAULT_GBT7714_VERSION,
+  deduplicatePreprintCitations,
+  resolveGbt7714Version,
+} from './v2-gbt2025-preprint.ts'
+export type { CitationCandidate, Gbt7714Version } from './v2-gbt2025-preprint.ts'
 
 /**
  * Mount the five tools.
