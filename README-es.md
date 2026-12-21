@@ -6,7 +6,7 @@
 
 # dsh-cite-verify
 
-Versión actual `0.2.15`。
+Versión actual `0.2.16`。
 
 **Verifica que una cita existe — y que sus metadatos son correctos.**
 
