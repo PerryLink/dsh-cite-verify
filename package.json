@@ -1,7 +1,7 @@
 {
   "name": "dsh-cite-verify",
   "version": "0.2.15",
-  "description": "Verify that a citation exists and that its metadata is right, for DeepSeek Harness: DOI / PMID / arXiv / BibTeX resolution through Crossref, PubMed and arXiv, field-by-field metadata comparison, version/duplicate/retraction observations, content-addressed response snapshots and a REP v1 evidence record. not_found is reported as skipped, never as fabrication.",
+  "description": "Citation existence and metadata verification for DeepSeek Harness: resolves DOI/PMID/arXiv/BibTeX via Crossref, PubMed, and arXiv, compares fields, flags retractions, and writes REP v1 snapshots. not_found is reported as skipped, never fabrication.",
   "author": "PerryLink contributors",
   "repository": {
     "type": "git",
@@ -57,8 +57,8 @@
     "rep-v1"
   ],
   "engines": {
-    "node": "^22.19.0 || >=24.9.0",
-    "dsh": ">=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0"
+    "node": ">=24.9.0 <25",
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
   },
   "packageManager": "pnpm@12.16.1",
   "peerDependencies": {
@@ -73,7 +73,7 @@
     "@deepseek-ai/dsh-tools": "0.3.0-rc.4",
     "@deepseek-ai/schemastery": "3.20.1",
     "@perrylink/dsh-research-core": "file:../dsh-research-core",
-    "@types/node": "^22.20.5",
+    "@types/node": "^24.0.0",
     "typescript": "^5.9.0",
     "vitest": "^3.2.0"
   },

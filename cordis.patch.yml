@@ -4,7 +4,7 @@
 # profile load loudly. Network access is allowed only to the metadata APIs on
 # the built-in host allowlist, with explicit time and rate bounds.
 - insert:
-    - id: dsh-cite-verify
+    - id: perrylink-cite-verify
       name: dsh-cite-verify
       config:
         # Master switch. On by default; `false` mounts no tools at all.
