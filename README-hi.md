@@ -6,7 +6,7 @@
 
 # dsh-cite-verify
 
-वर्तमान संस्करण `0.2.16`।
+वर्तमान संस्करण `0.2.17`।
 
 **सत्यापित करें कि कोई साइटेशन मौजूद है — और उसका मेटाडेटा सही भी है।**
 
@@ -53,11 +53,11 @@ README का hero अब **वास्तविक टूल-परिणा�
 |---|---|
 | DeepSeek Harness | `dsh-v0.3.0-rc.4` (2026-12-18 को सत्यापित); `engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; DSH peer श्रेणियाँ `package.json` में हैं। |
 | Node | `^22.19.0 \|\| >=24.9.0` (`24.22.1` पर परीक्षित), केवल ESM |
-| Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.4`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.4` |
+| Peers | `dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.4`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.4` |
 | रनटाइम निर्भरताएँ | **शून्य** |
 
 ```sh
-dsh plugin --profile <name> add @perrylink/dsh-research-core dsh-cite-verify
+dsh plugin --profile <name> add dsh-research-core dsh-cite-verify
 dsh --profile <name> --dump-config | grep dsh-cite-verify
 dsh plugin --profile <name> remove dsh-cite-verify
 ```

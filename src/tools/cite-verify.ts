@@ -4,7 +4,7 @@
  */
 
 import { defineTool } from '@deepseek-ai/dsh-tools'
-import type { CheckResult } from '@perrylink/dsh-research-core'
+import type { CheckResult } from 'dsh-research-core'
 import { CiteVerifyError, type CiteVerifyRuntime, type CiteVerifyResult } from '../runtime.ts'
 import { CHECK_SCHEMA, ERROR_SCHEMA, RESOLVED_SCHEMA } from './shared.ts'
 

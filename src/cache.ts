@@ -11,7 +11,7 @@
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { sha256Hex } from '@perrylink/dsh-research-core'
+import { sha256Hex } from 'dsh-research-core'
 
 /** One cached provider response. */
 export interface CacheEntry {

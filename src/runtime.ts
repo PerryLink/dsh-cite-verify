@@ -24,7 +24,7 @@ import {
   type HashRef,
   type ResearchRecord,
   type Snapshot,
-} from '@perrylink/dsh-research-core'
+} from 'dsh-research-core'
 import { ResponseCache } from './cache.ts'
 import type { ResolvedConfig } from './config.ts'
 import { createHttpClient, type HttpClient } from './http.ts'

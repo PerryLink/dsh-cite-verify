@@ -31,7 +31,7 @@ describe('package contract', () => {
     const engines = pkg['engines'] as Record<string, string>
     expect(engines['dsh']).toBe('>=0.3.0-rc.4 <0.4.0-0')
     expect(engines['node']).toBe('>=24.9.0 <25')
-    expect((pkg['peerDependencies'] as Record<string, string>)['@perrylink/dsh-research-core']).toBe('^0.1.0')
+    expect((pkg['peerDependencies'] as Record<string, string>)['dsh-research-core']).toBe('^0.1.0')
     expect(pkg['dependencies']).toEqual({})
   })
 

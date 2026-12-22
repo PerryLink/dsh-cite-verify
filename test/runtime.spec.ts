@@ -6,7 +6,7 @@
 import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { validateRep } from '@perrylink/dsh-research-core'
+import { validateRep } from 'dsh-research-core'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { resolveConfig } from '../src/config.ts'
 import { CiteVerifyRuntime } from '../src/runtime.ts'

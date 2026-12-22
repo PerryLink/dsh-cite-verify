@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.17] - 2026-12-22
+
+- Migrate peer/dev dependency from scoped `@perrylink/dsh-research-core` to bare `dsh-research-core`.
+
 ## [0.2.16] - 2026-12-21
 
 - Maintenance release: sync the latest repository state, metadata and documentation.

@@ -9,8 +9,8 @@
  * @module dsh-cite-verify/verify
  */
 
-import { stableId } from '@perrylink/dsh-research-core'
-import type { CheckResult, CheckStatus } from '@perrylink/dsh-research-core'
+import { stableId } from 'dsh-research-core'
+import type { CheckResult, CheckStatus } from 'dsh-research-core'
 import { authorsOf, parseBibtexEntry, type BibEntry } from './bibtex.ts'
 import type { ResponseCache } from './cache.ts'
 import { CiteNetworkError, type HttpClient } from './http.ts'
