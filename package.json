@@ -1,7 +1,7 @@
 {
   "name": "dsh-cite-verify",
   "version": "0.2.17",
-  "description": "Citation existence and metadata verification for DeepSeek Harness: resolves DOI/PMID/arXiv/BibTeX via Crossref, PubMed, and arXiv, compares fields, flags retractions, and writes REP v1 snapshots. not_found is reported as skipped, never fabrication.",
+  "description": "Citation existence and metadata verification for DeepSeek Harness: resolves DOI/PMID/arXiv/BibTeX via Crossref, PubMed, and arXiv, compares fields, flags retractions, and writes REP v1 snapshots; not_found is reported as skipped.",
   "author": "PerryLink contributors",
   "repository": {
     "type": "git",
@@ -32,6 +32,7 @@
     "README-zh.md",
     "LICENSE",
     "SECURITY.md",
+    "docs/*.md",
     "docs/assets/*",
     "THIRD_PARTY_NOTICES.md",
     "locale/*.json",

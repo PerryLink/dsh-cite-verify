@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Citation Verify",
-    "description": "Verify that a citation exists — and that its metadata is right."
+    "description": "Verify that a citation exists — and that its metadata is right.",
+    "detail": "Resolves DOI, PMID, arXiv, and BibTeX records through Crossref, PubMed, and arXiv, checks title/authors/year/venue/pages field by field, writes content-addressed REP v1 snapshots, and provides cite_fix, cite_export, and cite_claim_support."
   }
 }

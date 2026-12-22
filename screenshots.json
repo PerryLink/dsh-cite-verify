@@ -1,31 +1,11 @@
 [
   {
-    "path": "docs/assets/dsh-cite-verify-hero-en-light.webp",
-    "kind": "hero",
-    "alt": "dsh-cite-verify generated hero banner (English, light)",
-    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-cite-verify-hero-zh-light.webp",
-    "kind": "hero",
-    "alt": "dsh-cite-verify generated hero banner (Chinese, light)",
-    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-cite-verify-demo.gif",
-    "kind": "demo",
-    "alt": "Animated dsh-cite-verify terminal session",
-    "caption": "Illustrative mockup: generated demo frames retained for external links.",
-    "illustrative": true
-  },
-  {
     "path": "docs/assets/dsh-cite-verify-tool-card-2026-12-13.png",
     "kind": "tool-result-card",
     "alt": "dsh-cite-verify real tool-result card: the cite_verify call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine Crossref metadata check (warn: the DOI exists, title and venue match; the cited year 2021 is one year off the record's 2020 and flagged near/warn; the Crossref answer is stored as an immutable snapshot and registered as evidence ev-cd217fa16b87)",
-    "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>cite_verify</code> tool result — the input is the repo's offline Crossref response fixture `test/fixtures/crossref-work.json` and the output is the tool's genuine Crossref metadata check (warn: the DOI exists, title and venue match; the cited year 2021 is one year off the record's 2020 and flagged near/warn; the Crossref answer is stored as an immutable snapshot and registered as evidence ev-cd217fa16b87). The session is a fixture built from the real tool output and loaded by the host, not a mockup.",
+    "caption": "Real screenshot (2026-12-13, DSH dsh-v0.3.0-rc.1): the Web UI rendering of the cite_verify tool result — the input is the repo's offline Crossref response fixture test/fixtures/crossref-work.json and the output is the tool's genuine Crossref metadata check (warn: the DOI exists, title and venue match; the cited year 2021 is one year off the record's 2020 and flagged near/warn; the Crossref answer is stored as an immutable snapshot and registered as evidence ev-cd217fa16b87). The session is a fixture built from the real tool output and loaded by the host, not a mockup.",
     "real": true,
+    "illustrative": false,
     "dsh_version": "dsh-v0.3.0-rc.1",
     "captured_at": "2026-12-13T13:55:59.910Z",
     "viewport": "1440x900",
