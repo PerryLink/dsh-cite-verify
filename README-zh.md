@@ -66,7 +66,7 @@ dsh plugin --profile <name> add dsh-cite-verify
 ## 兼容性
 
 <!-- automd:compat -->
-DeepSeek Harness `>= 0.3.0-rc.1` · Node.js `^22.19.0 || >=24.9.0` · 系统：Windows / macOS / Linux · 许可证：Apache-2.0
+DeepSeek Harness `>=0.4.0-alpha.1` · Node.js `^22.19.0 || >=24.9.0` · 系统：Windows / macOS / Linux · 许可证：Apache-2.0
 <!-- automd:compat -->
 
 ## 扩展与进阶
