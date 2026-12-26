@@ -26,7 +26,9 @@ Install into your DeepSeek Harness profile:
 dsh plugin --profile <name> add dsh-cite-verify
 ```
 
-Ask the assistant to verify a DOI, PMID, arXiv ID, or BibTeX entry using `cite_verify`, generate a corrected BibTeX entry with `cite_fix`, or format verified references with `cite_export`.
+Ask the assistant to verify a DOI, PMID, arXiv ID, or BibTeX entry using `cite_verify`, generate a corrected BibTeX entry with `cite_fix`, or format verified references with `cite_export` — for example: *"Verify `10.1038/nature14539` with `cite_verify` and format it in GB/T 7714."*
+
+> **Network & scope note**: Makes read-only metadata lookups to Crossref, PubMed, or arXiv using only citation identifiers/queries (your manuscript is never uploaded). Works standalone or with `dsh-research-core` for persisted REP v1 ledgers.
 
 ## Core Capabilities
 
