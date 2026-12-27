@@ -12,6 +12,7 @@
 
 import type { Context } from '@deepseek-ai/cordis'
 import { Config, resolveConfig, type Config as ConfigShape } from './config.ts'
+import { createHttpClient } from './http.ts'
 import { CiteVerifyRuntime, type EvidencePort } from './runtime.ts'
 import { makeCiteBatchTool } from './tools/cite-batch.ts'
 import { makeClaimSupportTool } from './tools/claim-support.ts'
@@ -95,7 +96,29 @@ export function apply(ctx: Context, config: ConfigShape): void {
     return
   }
   const service = ctx.get('researchEvidence') as EvidencePort | undefined
-  const runtime = new CiteVerifyRuntime({ config: resolved, ...(service === undefined ? {} : { service }) })
+  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
+  const client = fiberSignal
+    ? createHttpClient({
+        timeoutMs: resolved.timeoutMs,
+        minIntervalMs: resolved.minIntervalMs,
+        retries: resolved.retries,
+        maxRedirects: resolved.maxRedirects,
+        userAgent: resolved.userAgent,
+        fetchImpl: (input, init) => {
+          const signal = init?.signal
+            ? (typeof AbortSignal !== 'undefined' && typeof AbortSignal.any === 'function'
+                ? AbortSignal.any([init.signal, fiberSignal])
+                : fiberSignal)
+            : fiberSignal
+          return globalThis.fetch(input, { ...init, signal })
+        },
+      })
+    : undefined
+  const runtime = new CiteVerifyRuntime({
+    config: resolved,
+    ...(client === undefined ? {} : { client }),
+    ...(service === undefined ? {} : { service }),
+  })
   if (service === undefined) {
     logger.info(`ctx.researchEvidence is not mounted; using a local core store under ${resolved.root}`)
   }
