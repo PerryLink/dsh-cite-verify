@@ -9,7 +9,7 @@
 **Citation existence and metadata verification for DeepSeek Harness: resolves DOI/PMID/arXiv/BibTeX via Crossref, PubMed, and arXiv, compares fields, flags retractions, and writes REP v1 snapshots; not_found is reported as skipped.**
 
 <!-- automd:compat -->
-> Compatibility: DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · License `Apache-2.0`
+> Compatibility: DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · License `Apache-2.0`
 <!-- /automd:compat -->
 
 > Community plugin maintained by PerryLink (not affiliated with DeepSeek).
@@ -54,7 +54,7 @@ Browse all PerryLink plugins inside DSH Desktop: **Marketplace -> Sources -> Add
 
 - **Declared Capabilities**: `tools:register`
 - **Local-First Execution**: Runs inside your local DeepSeek Harness runtime with zero telemetry sent to PerryLink.
-- **Compatibility**: DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`, Node.js `>=24.9.0 <25`.
+- **Compatibility**: DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`, Node.js `>=24.9.0 <25 || >=26.13.1`.
 
 ## Development & License
 
