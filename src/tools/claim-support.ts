@@ -168,6 +168,7 @@ export function makeClaimSupportTool(runtime: CiteVerifyRuntime) {
         return [{ type: 'text', text: lines.join('\n') }]
       },
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       try {
         let citation

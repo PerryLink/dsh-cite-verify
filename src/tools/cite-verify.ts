@@ -111,6 +111,7 @@ export function makeCiteVerifyTool(runtime: CiteVerifyRuntime) {
         return [{ type: 'text', text: lines.join('\n') }]
       },
     },
+    isConcurrencySafe: () => true,
     async execute(args: unknown) {
       const request = args as Parameters<CiteVerifyRuntime['verify']>[0] & { fresh?: boolean }
       const { fresh, ...input } = request

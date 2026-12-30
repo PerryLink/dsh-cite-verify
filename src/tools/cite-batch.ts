@@ -76,6 +76,7 @@ export function makeCiteBatchTool(runtime: CiteVerifyRuntime) {
         return [{ type: 'text', text: `cite_batch: ${result.count} citation(s) — ${summary}${duplicates === 0 ? '' : `; ${duplicates} duplicate(s) marked`}` }]
       },
     },
+    isConcurrencySafe: () => true,
     async execute(args: unknown) {
       const request = args as { citations?: string[]; fresh?: boolean }
       try {

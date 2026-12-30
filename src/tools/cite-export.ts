@@ -162,6 +162,7 @@ export function makeCiteExportTool(runtime: CiteVerifyRuntime) {
         return [{ type: 'text', text: lines.join('\n') }]
       },
     },
+    isConcurrencySafe: () => true,
     async execute(input: unknown) {
       const args = (input ?? {}) as CiteExportArgs
       try {
